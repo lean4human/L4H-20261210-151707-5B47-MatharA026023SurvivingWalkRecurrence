@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 there is one position and the universal predicate on Fin 0 is vacuous, leaving the single sequence (3). At position zero the descending-step disjunct has no natural-number solution.",
+      "clause": "walk-count",
+      "conclusion": "The two definitions yield the number of all and only admissible walks from three, which is the particular sequence appearing in Mathar’s recurrence.",
+      "definitions": "A function from Fin (n + 1) to ℕ represents the n+1 nonnegative positions. The predicates fix s 0 = x and use the two equalities for unit steps. At x = 3 the set cardinality ncard is exactly a(n).",
+      "dependencies": "The definitions use only Mathlib natural numbers, finite index types, sets and Set.ncard. Neither the recurrence nor a closed form is assumed in the definition.",
+      "hypotheses": "Every position lies in ℕ, so even a downward step must stay nonnegative. The start is three and each step has absolute difference one. These are precisely the membership conditions in the OEIS definition.",
+      "nonvacuity": "The all-upward walk exists for every n. The count is finite because the starting position and the n binary step choices determine the entire walk. Thus Set.ncard denotes the ordinary finite number of walks.",
+      "quantifiers": "The first sentence defines a count for each nonnegative integer n, and its universal step condition covers every adjacent pair with index i from 1 through n. Fin n enumerates exactly those pairs via castSucc and succ.",
+      "scope_and_credit": "OEIS A026023, HTML line 131 and offset line 184, give the walk count. Clark Kimberling is credited at line 342 and Herbert Kociemba’s definition correction at line 358. This is the object of Mathar’s 2012 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the lags n−1, n−2, n−3 are 2, 1, 0. The recurrence excludes n = 0, 1, 2 because its fourth sequence index would fall below zero.",
+      "clause": "index-range",
+      "conclusion": "For every such n the entire four-term recurrence is required. There is no upper bound, parity restriction, or extra assumption on n.",
+      "definitions": "n denotes the length of the walk and the index of the fixed function MatharA026023.a. The integer-valued polynomial coefficients use the same n.",
+      "dependencies": "The quantifier and bound use only the natural-number order and the walk-count definition, with no prior recurrence fact assumed.",
+      "hypotheses": "The single recurrence hypothesis is 3 ≤ n. The archive Problem at lines 24–25 expressly fixes this reading of the OEIS formula, and the sequence begins at zero.",
+      "nonvacuity": "The index n = 3 satisfies the sole bound, and every larger natural number does too. The walk sequence is defined at each of the required indices.",
+      "quantifiers": "The target universally quantifies n : ℕ and then imposes 3 ≤ n. These natural indices are exactly the integers n ≥ 3 in the frozen statement.",
+      "scope_and_credit": "The literal OEIS FORMULA entry at line 251 is attributed to R. J. Mathar, Sep 29 2012. The registered reading at archive lines 24–25 supplies the explicit least admissible index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 all four count indices are present. The source data at HTML line 148 begin 1, 2, 4, 8. At this boundary the equality reads 112 + 32 − 112 − 32 = 0.",
+      "clause": "recurrence",
+      "conclusion": "The four coefficients are (n+4)(n−1), (n−1)(n+1), −2(n+1)(2n+1), and −4(n−1)(n+1). They multiply a(n), a(n−1), a(n−2), a(n−3), respectively, and their signed sum is zero. The frozen Lean expression has exactly these factors, lags and signs.",
+      "definitions": "Each a term is the cardinality of the length specified by its argument, with starting position three and natural positions. The integer-valued expression coerces those natural counts to integers.",
+      "dependencies": "The frozen target imports Mathlib and uses the walk-count definitions only. The later proof is recorded separately as D5.S3.StatisticalMechanics.RandomWalks.SurvivingWalkRecurrence.result at the fixed revision, whose claim is definitionally the same proposition.",
+      "hypotheses": "The recurrence uses the fixed count a, with n ≥ 3 guaranteeing the three predecessor indices exist. The source requires no other conditions or choice of a sequence.",
+      "nonvacuity": "The cardinalities arise from finite nonempty walk sets, and the integer equation imposes a substantive relation on them for infinitely many indices. The bound ensures the leading coefficient is positive.",
+      "quantifiers": "The displayed equation belongs within the universally quantified assertion for every integer n ≥ 3. The Lean equation is the conclusion of the implication for every natural n satisfying that same lower bound.",
+      "scope_and_credit": "The entire polynomial identity is the single conjecture in OEIS A026023 FORMULA, line 251, attributed to Mathar on 29 September 2012. Trureturing supplies the later complete formal proof at the fixed declaration, with the source conjecture attribution retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest recurrence index is three, where n−3 is exactly zero. The natural subtraction in the arguments never saturates below zero in the quantified range.",
+      "clause": "index-and-integer-arithmetic",
+      "conclusion": "The equality is a signed integer identity involving four defined natural counts, with no truncation of the negative summands and no undefined sequence arguments.",
+      "definitions": "The coefficient arithmetic starts with the explicit cast (n : ℤ), giving an integer equality. The arguments to MatharA026023.a have natural-number type and use natural subtraction.",
+      "dependencies": "The explicit integer cast and the natural types of the arguments specify the required arithmetical domains using only Mathlib. No proof about the sequence is imported as a hypothesis.",
+      "hypotheses": "The sequence begins at zero as stated by the OEIS offset. The bound 3 ≤ n ensures the natural predecessor calculations agree with ordinary nonnegative integer indices, and the equality is interpreted over ℤ.",
+      "nonvacuity": "At index three all hypotheses hold and the counts are finite with at least the all-upward walk. The integer type admits the minus signs required by the source formula.",
+      "quantifiers": "The definitions cover all n : ℕ including zero. The recurrence covers each n : ℕ with 3 ≤ n, so all four count arguments are within that domain.",
+      "scope_and_credit": "The offset at HTML line 184 and the original conjecture at line 251, read with the archive’s explicit convention at lines 24–25, fix these domains and the recurrence starting index. The credit for the conjecture belongs to Mathar.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf650b0ac8cc05a9d3e29e0d9de90a866abe12d96ff56812a5711ba9b68a9cd4",
+  "repository": "lean4human/L4H-20261210-151707-5B47-MatharA026023SurvivingWalkRecurrence",
+  "reviewer_operation": "site-review-5vcwmprwRlpaJjK-CQdXz1r4gu0y46gRZ9q3ltqMb5E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete dated conjecture appears as a single FORMULA entry in the archived OEIS A026023 page at line 251. The sequence name (line 131), offset (line 184) and the precise reading documented at archive lines 24–25 fix every component. The walk domain, start, adjacent-step condition and count, the universal range and all four signed terms are represented in the frozen README and Lean target. The other displayed formulas at lines 245, 247 and 249 are stated descriptions of the same sequence, and the links and cross-references are contextual. No separate open subquestion appears in this entry. The fixed Trureturing result covers the full conjecture, and the actual saved reference identifies it as a prior-solution while the 2012 conjecture retains its original attribution.",
+  "source_digest": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0",
+  "target_id": "proposition"
+}

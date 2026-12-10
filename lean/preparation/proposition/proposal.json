@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $a(n)$ be the number of sequences $(s_0,s_1,\\ldots,s_n)$ of nonnegative integers with $s_0=3$ and $|s_i-s_{i-1}|=1$ for every $1\\le i\\le n$.",
+      "id": "walk-count",
+      "lean_fragment": "def MatharA026023.walks (n x : ℕ) : Set (Fin (n + 1) → ℕ) :=\n  {s | s 0 = x ∧ ∀ i : Fin n, s i.succ = s i.castSucc + 1 ∨ s i.succ + 1 = s i.castSucc}\n\n/-- OEIS A026023 counts the walks starting at 3. -/\nnoncomputable def MatharA026023.a (n : ℕ) : ℕ := (MatharA026023.walks n 3).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mathar conjectured that for every integer $n\\ge 3$,",
+      "id": "index-range",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&(n+4)(n-1)a(n)+(n-1)(n+1)a(n-1)\\\\\n&\\quad-2(n+1)(2n+1)a(n-2)-4(n-1)(n+1)a(n-3)=0.\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "    ((n : ℤ) + 4) * (n - 1) * MatharA026023.a n\n      + (n - 1) * (n + 1) * MatharA026023.a (n - 1)\n      - 2 * (n + 1) * (2 * n + 1) * MatharA026023.a (n - 2)\n      - 4 * (n - 1) * (n + 1) * MatharA026023.a (n - 3) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at index $0$. The recurrence starts at index $3$ so that all four sequence indices are nonnegative. The arithmetic in the recurrence is in $\\mathbb{Z}$.",
+      "id": "index-and-integer-arithmetic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((n : ℤ) + 4) * (n - 1) * MatharA026023.a n\n      + (n - 1) * (n + 1) * MatharA026023.a (n - 1)\n      - 2 * (n + 1) * (2 * n + 1) * MatharA026023.a (n - 2)\n      - 4 * (n - 1) * (n + 1) * MatharA026023.a (n - 3) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfeb8db9c3621cf2ffead4999e4c229acbdf9c58",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete OEIS conjecture from the literal walk definition, with a natural length and a signed integer equality. The later fixed Trureturing declaration SurvivingWalkRecurrence.result proves the same proposition, and the citation proof is prepared for topic CI.",
+      "credit": "Clark Kimberling is credited for OEIS A026023, Herbert Kociemba for the 2004 correction of its definition, and R. J. Mathar for the 29 September 2012 recurrence conjecture. The later complete formal proof is credited to Trureturing at the fixed declaration SurvivingWalkRecurrence.result.",
+      "motivation": "The sequence counts unit-step walks that survive on the nonnegative integers when started at three. Mathar’s recurrence would give an exact calculation from the preceding three counts for each index at least three.",
+      "statement": "For each integer $n\\ge 0$, let $a(n)$ be the number of sequences $(s_0,s_1,\\ldots,s_n)$ of nonnegative integers with $s_0=3$ and $|s_i-s_{i-1}|=1$ for every $1\\le i\\le n$. Mathar conjectured that for every integer $n\\ge 3$,\n$$\n\\begin{aligned}\n&(n+4)(n-1)a(n)+(n-1)(n+1)a(n-1)\\\\\n&\\quad-2(n+1)(2n+1)a(n-2)-4(n-1)(n+1)a(n-3)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s Recurrence Conjecture for the Walk Counts in OEIS A026023"
+    },
+    "zh": {
+      "contribution": "冻结目标直接使用 OEIS 的游走定义，将完整猜想形式化为自然数下标上的整数等式。Trureturing 固定声明 SurvivingWalkRecurrence.result 证明同一命题，引用解答待题仓 CI 验证。",
+      "credit": "OEIS A026023 的数列署名为 Clark Kimberling，2004 年定义修正归功于 Herbert Kociemba，2012 年 9 月 29 日的递推猜想归功于 R. J. Mathar。后续完整形式化证明归功于 Trureturing 的固定声明 SurvivingWalkRecurrence.result。",
+      "motivation": "数列计数从三出发、始终留在非负整数上的单位步游走。Mathar 的递推猜想给出了从下标三起由前三项精确计算游走数量的规则。",
+      "statement": "对每个整数 $n\\ge 0$，令 $a(n)$ 为非负整数序列 $(s_0,s_1,\\ldots,s_n)$ 的个数，其中 $s_0=3$，且对每个 $1\\le i\\le n$ 都有 $|s_i-s_{i-1}|=1$。Mathar 猜想，对每个整数 $n\\ge 3$ 都有\n$$\n\\begin{aligned}\n&(n+4)(n-1)a(n)+(n-1)(n+1)a(n-1)\\\\\n&\\quad-2(n+1)(2n+1)a(n-2)-4(n-1)(n+1)a(n-3)=0.\n\\end{aligned}\n$$",
+      "title": "OEIS A026023 游走计数的 Mathar 递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151707-5B47-MatharA026023SurvivingWalkRecurrence",
+  "review_scope": {
+    "boundary_cases": "Length zero permits exactly one sequence, and the all-upward walk exists for all lengths. The first asserted recurrence is at n = 3 and includes the previously defined index zero. At position zero there is no downward step in ℕ.",
+    "correspondence": {
+      "conclusion": "The Lean equality reproduces the four polynomial coefficients in order, with positive first and second terms and negative third and fourth terms, and with the sum equal to zero.",
+      "correspondence": "The decoded English and Chinese fields and the frozen manuscript contain the same eleven mathematical formulas. The walk and count definitions, bound and complete recurrence in Target.lean independently correspond to source and to the fixed upstream claim.",
+      "definitions": "The source sequences of nonnegative integers of length n+1 are functions Fin (n+1) → ℕ. The starting condition and the disjunction of adjacent successor equalities express the literal unit-step definition. Set.ncard counts the finite set at start three.",
+      "hypotheses": "For each n ≥ 0 the count is defined. The recurrence has only the condition n ≥ 3, so every displayed lag is defined. The coefficient arithmetic and equality are in the integers.",
+      "reviewer": "site-review-5vcwmprwRlpaJjK-CQdXz1r4gu0y46gRZ9q3ltqMb5E",
+      "scope": "The source is the dated OEIS entry, which presents a single labeled conjecture. The other parity formulas, generating functions, descriptions and linked papers are contextual. The archive records the same question and its later complete formal solution.",
+      "source_statement": "OEIS A026023, the sequence name and OFFSET at HTML lines 131 and 184 and the Mathar conjecture at FORMULA line 251, together with the preregistered reading at archive Problem lines 24–25, determine the exact universal recurrence."
+    },
+    "dependencies": "The frozen statement imports Mathlib only. The registered upstream claim has identical definitions and proposition after unfolding. The standalone Solution.lean invokes its complete theorem result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b, with server elaboration and proof CI still pending.",
+    "domains": "Lengths and each walk position are natural numbers, sequence positions have finite indices 0 through n, counts are natural numbers, and the signed recurrence expression is in ℤ.",
+    "nonvacuity": "Each walk set is finite because at most two successors are possible at every step and the starting value is fixed. It is nonempty because moving upward at every step is permitted. All integer indices at least three are included in the recurrence.",
+    "preparer": "site-publication-dfeb8db9c3621cf2ffead4999e4c229acbdf9c58",
+    "reviewer": "site-review-5vcwmprwRlpaJjK-CQdXz1r4gu0y46gRZ9q3ltqMb5E",
+    "source_sha256": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0",
+    "target_digest": "de4a3e3982718c3724e36b12a536e056b5652619b13c0833d124bbe9dde7c076"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A026023, FORMULA, the “Conjecture” entry signed R. J. Mathar and dated 29 September 2012. The sequence definition above OFFSET and offset 0,2 fix the walk count and its indexing.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling is credited for OEIS A026023. OEIS credits Herbert Kociemba with the 2004 correction of its definition and R. J. Mathar with the 2012 conjecture. Trureturing’s SurvivingWalkRecurrence.result proves the full conjecture by counting the walks from the OEIS definition.",
+    "revision": "dfeb8db9c3621cf2ffead4999e4c229acbdf9c58",
+    "sha256": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0"
+  },
+  "source_digest": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0",
+  "sources": {
+    "README.md": {
+      "sha256": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Walks of length n on the nonnegative integers, starting at x. -/\ndef MatharA026023.walks (n x : ℕ) : Set (Fin (n + 1) → ℕ) :=\n  {s | s 0 = x ∧ ∀ i : Fin n, s i.succ = s i.castSucc + 1 ∨ s i.succ + 1 = s i.castSucc}\n\n/-- OEIS A026023 counts the walks starting at 3. -/\nnoncomputable def MatharA026023.a (n : ℕ) : ℕ := (MatharA026023.walks n 3).ncard\n\n/-- Mathar's recurrence conjecture in OEIS A026023. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ((n : ℤ) + 4) * (n - 1) * MatharA026023.a n\n      + (n - 1) * (n + 1) * MatharA026023.a (n - 1)\n      - 2 * (n + 1) * (2 * n + 1) * MatharA026023.a (n - 2)\n      - 4 * (n - 1) * (n + 1) * MatharA026023.a (n - 3) = 0\n",
+    "state": "preparing",
+    "target_digest": "de4a3e3982718c3724e36b12a536e056b5652619b13c0833d124bbe9dde7c076"
+  },
+  "target_id": "proposition"
+}

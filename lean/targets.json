@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151707-5B47-MatharA026023SurvivingWalkRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $a(n)$ be the number of sequences $(s_0,s_1,\\ldots,s_n)$ of nonnegative integers with $s_0=3$ and $|s_i-s_{i-1}|=1$ for every $1\\le i\\le n$. Mathar conjectured that for every integer $n\\ge 3$,\n$$\n\\begin{aligned}\n&(n+4)(n-1)a(n)+(n-1)(n+1)a(n-1)\\\\\n&\\quad-2(n+1)(2n+1)a(n-2)-4(n-1)(n+1)a(n-3)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s Recurrence Conjecture for the Walk Counts in OEIS A026023",
+          "value": "The recurrence gives an exact rule for computing the number of walks that stay on the nonnegative integers. For each index from three onward, the preceding three counts determine the next count."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，令 $a(n)$ 为非负整数序列 $(s_0,s_1,\\ldots,s_n)$ 的个数，其中 $s_0=3$，且对每个 $1\\le i\\le n$ 都有 $|s_i-s_{i-1}|=1$。Mathar 猜想，对每个整数 $n\\ge 3$ 都有\n$$\n\\begin{aligned}\n&(n+4)(n-1)a(n)+(n-1)(n+1)a(n-1)\\\\\n&\\quad-2(n+1)(2n+1)a(n-2)-4(n-1)(n+1)a(n-3)=0.\n\\end{aligned}\n$$",
+          "title": "OEIS A026023 游走计数的 Mathar 递推猜想",
+          "value": "递推式给出非负整数上游走计数的精确计算规则。从下标三起，每一项由其前三项确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A026023, FORMULA, the “Conjecture” entry signed R. J. Mathar and dated 29 September 2012. The sequence definition above OFFSET and offset 0,2 fix the walk count and its indexing.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling is credited for OEIS A026023. OEIS credits Herbert Kociemba with the 2004 correction of its definition and R. J. Mathar with the 2012 conjecture. Trureturing’s SurvivingWalkRecurrence.result proves the full conjecture by counting the walks from the OEIS definition.",
+        "revision": "dfeb8db9c3621cf2ffead4999e4c229acbdf9c58",
+        "sha256": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0"
+      },
+      "state": "preparing",
+      "target_digest": "de4a3e3982718c3724e36b12a536e056b5652619b13c0833d124bbe9dde7c076"
+    }
+  }
 }

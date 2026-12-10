@@ -24,6 +24,30 @@
           "value": "递推式给出非负整数上游走计数的精确计算规则。从下标三起，每一项由其前三项确定。"
         }
       },
+      "review": {
+        "boundary_cases": "Length zero permits exactly one sequence, and the all-upward walk exists for all lengths. The first asserted recurrence is at n = 3 and includes the previously defined index zero. At position zero there is no downward step in ℕ.",
+        "correspondence": {
+          "conclusion": "The Lean equality reproduces the four polynomial coefficients in order, with positive first and second terms and negative third and fourth terms, and with the sum equal to zero.",
+          "correspondence": "The decoded English and Chinese fields and the frozen manuscript contain the same eleven mathematical formulas. The walk and count definitions, bound and complete recurrence in Target.lean independently correspond to source and to the fixed upstream claim.",
+          "definitions": "The source sequences of nonnegative integers of length n+1 are functions Fin (n+1) → ℕ. The starting condition and the disjunction of adjacent successor equalities express the literal unit-step definition. Set.ncard counts the finite set at start three.",
+          "hypotheses": "For each n ≥ 0 the count is defined. The recurrence has only the condition n ≥ 3, so every displayed lag is defined. The coefficient arithmetic and equality are in the integers.",
+          "reviewer": "site-review-5vcwmprwRlpaJjK-CQdXz1r4gu0y46gRZ9q3ltqMb5E",
+          "scope": "The source is the dated OEIS entry, which presents a single labeled conjecture. The other parity formulas, generating functions, descriptions and linked papers are contextual. The archive records the same question and its later complete formal solution.",
+          "source_statement": "OEIS A026023, the sequence name and OFFSET at HTML lines 131 and 184 and the Mathar conjecture at FORMULA line 251, together with the preregistered reading at archive Problem lines 24–25, determine the exact universal recurrence."
+        },
+        "dependencies": "The frozen statement imports Mathlib only. The registered upstream claim has identical definitions and proposition after unfolding. The standalone Solution.lean invokes its complete theorem result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b, with server elaboration and proof CI still pending.",
+        "domains": "Lengths and each walk position are natural numbers, sequence positions have finite indices 0 through n, counts are natural numbers, and the signed recurrence expression is in ℤ.",
+        "evidence": {
+          "audit_sha256": "23946a9dbba0922987007d7567de730ddb099b3d4cc246d3133d27da17c0f68c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf650b0ac8cc05a9d3e29e0d9de90a866abe12d96ff56812a5711ba9b68a9cd4"
+        },
+        "nonvacuity": "Each walk set is finite because at most two successors are possible at every step and the starting value is fixed. It is nonempty because moving upward at every step is permitted. All integer indices at least three are included in the recurrence.",
+        "preparer": "site-publication-dfeb8db9c3621cf2ffead4999e4c229acbdf9c58",
+        "reviewer": "site-review-5vcwmprwRlpaJjK-CQdXz1r4gu0y46gRZ9q3ltqMb5E",
+        "source_sha256": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0",
+        "target_digest": "de4a3e3982718c3724e36b12a536e056b5652619b13c0833d124bbe9dde7c076"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "dfeb8db9c3621cf2ffead4999e4c229acbdf9c58",
         "sha256": "b20dc3ab6d4c0c8fb1ef8ba3c289eb4f34a4fefbe179b5bab8a7af2a3fe505c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de4a3e3982718c3724e36b12a536e056b5652619b13c0833d124bbe9dde7c076"
     }
   }
